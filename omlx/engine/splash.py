@@ -1291,6 +1291,8 @@ class SplashEngine(BaseEngine):
     _prefill_memory_guard_managed_externally = True
     # Splash validates and enforces response_format in its own engine.
     supports_native_response_format = True
+    # And a required or named tool_choice, with its own grammar.
+    handles_tool_choice = True
 
     def __init__(
         self,
@@ -1616,6 +1618,7 @@ class SplashEngine(BaseEngine):
             "seed",
             "response_format",
             "ignore_eos",
+            "tool_choice",
         ):
             if kwargs.get(key) is not None:
                 body[key] = kwargs[key]
